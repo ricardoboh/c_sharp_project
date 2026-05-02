@@ -1,0 +1,85 @@
+﻿@model project_web.Models.Reservation
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="mt-4 mb-4">
+    <h2>Edit reservation num. @Model.Id</h2>
+    <hr />
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-light">
+        @TempData["Success"]
+    </div>
+}
+
+<div asp-validation-summary="All" class="text-danger fw-bold"></div>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="User.Id" />
+
+            <div class="mb-3">
+                <label asp-for="Room.Id" class="form-label">Chosen room</label>
+                <select asp-for="Room.Id" class="form-control" required>
+                    <option value="">Choose Room</option>
+                    @foreach (var room in ViewBag.Rooms)
+                    {
+                        <option value="@room.Id">@room.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Room.Id" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TimeFrom" class="form-label">From in</label>
+                    <input asp-for="TimeFrom" class="form-control" type="datetime-local" required />
+                    <span asp-validation-for="TimeFrom" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TimeTo" class="form-label">For in</label>
+                    <input asp-for="TimeTo" class="form-control" type="datetime-local" required />
+                    <span asp-validation-for="TimeTo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PeopleNum" class="form-label">People count</label>
+                <input asp-for="PeopleNum" class="form-control" type="number" min="1" required />
+                <span asp-validation-for="PeopleNum" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Reason" class="form-label">Reason</label>
+                <textarea asp-for="Reason" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Reason" class="text-danger"></span>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-warning">SAVE</button>
+                <a asp-action="UserReservations" class="btn btn-secondary ms-2">CANCEL</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

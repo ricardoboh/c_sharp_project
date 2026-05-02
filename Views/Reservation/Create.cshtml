@@ -1,0 +1,73 @@
+﻿@model project_web.Models.Reservation
+
+@{
+	ViewData["Title"] = "New Reservation";
+}
+
+@if (TempData["Error"] != null)
+{
+	<div class="alert alert-danger">
+		@TempData["Error"]
+	</div>
+}
+
+<div>
+	Create new Reservation
+</div>
+
+<div asp-validation-summary="All" class="text-danger fw-bold"></div>
+
+<div>
+	<form method="post" asp-action="Create">
+		<div>
+			<label asp-for="Room.Id">
+				For room: 
+			</label>
+			<select asp-for="Room.Id" class="form-control" required>
+				<option value="">Choose the Room</option>
+				@foreach (var room in ViewBag.Rooms)
+				{
+					<option value="@room.Id">@room.Name - @room.MaxTime minutes (@room.Capacity people)</option>
+				}
+			</select>
+			<span asp-validation-for="Room.Id" class="text-danger"></span>
+		</div>
+
+		<div class="row">
+			<div class="col-md-6 mb-3">
+				<label asp-for="TimeFrom" class="form-label">Time from</label>
+				<input asp-for="TimeFrom" class="form-control" type="datetime-local" required />
+				<span asp-validation-for="TimeFrom" class="text-danger"></span>
+			</div>
+
+			<div class="col-md-6 mb-3">
+				<label asp-for="TimeTo" class="form-label">Time to</label>
+				<input asp-for="TimeTo" class="form-control" type="datetime-local" required />
+				<span asp-validation-for="TimeTo" class="text-danger"></span>
+			</div>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="PeopleNum" class="form-label">People count</label>
+			<input asp-for="PeopleNum" class="form-control" type="number" min="1" required />
+			<span asp-validation-for="PeopleNum" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="Reason" class="form-label">Reason of reservation</label>
+			<textarea asp-for="Reason" class="form-control" rows="3"></textarea>
+			<span asp-validation-for="Reason" class="text-danger"></span>
+		</div>
+
+		<div class="mt-4">
+			<button type="submit" class="btn btn-success">Create reservation</button>
+			<a asp-action="Index" asp-controller="Home" class="btn btn-secondary ms-2">Zrušit</a>
+		</div>
+	</form>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

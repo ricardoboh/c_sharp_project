@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "My Profile";
+}
+
+@if (TempData["Error"] != null)
+{
+    <b>Error were found:</b>
+    <p class="alert alert-warning">@TempData["Error"]</p>
+}
+
+@if (TempData["Success"] != null)
+{
+    <p class="alert alert-success">@TempData["Success"]</p>
+}
+
+<div class="container mt-5">
+    <h2>Welcome back <span id="welcomeName"> hidden </span></h2>
+    <div class="card mt-4" style="width: 25rem;">
+        <div class="card-body">
+            <h5 class="card-title">Credentials</h5>
+            <p class="card-text"><strong>Name: </strong><span id="profileName"> hidden </span></p>
+            <p class="card-text"><strong>E-mail: </strong><span id="profileEmail"> hidden </span></p>
+            <hr />
+            <a asp-action="Logout" class="btn btn-danger">Log out</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch('/User/GetProfileData')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Data was not loaded successfully");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    document.getElementById("welcomeName").textContent = data.name;
+                    document.getElementById("profileName").textContent = data.name + " " + data.surname;
+                    document.getElementById("profileEmail").textContent = data.email;
+                })
+                .catch(error => {
+                    console.error("Error in json:", error);
+                    document.getElementById("welcomeName").textContent = "Error in loading";
+                });
+        });
+    </script>
+}

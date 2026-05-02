@@ -1,0 +1,50 @@
+﻿@model project_web.Models.Room
+
+@if (TempData["Error"] != null)
+{
+    <b>Error were found:</b>
+    <p class="alert alert-warning">@TempData["Error"]</p>
+}
+
+@if (TempData["Success"] != null)
+{
+    <p class="alert alert-success">@TempData["Success"]</p>
+}
+
+<div asp-validation-summary="All" class="text-danger fw-bold"></div>
+
+<div class="container">
+    <h2>Create new room record</h2>
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label class="form-label">Room name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Capacity</label>
+            <input asp-for="Capacity" type="number" class="form-control" />
+            <span asp-validation-for="Capacity" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Equipment</label>
+            <textarea asp-for="Equipment" class="form-control"></textarea>
+            <span asp-validation-for="Equipment" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Max Time of reservation</label>
+            <input asp-for="MaxTime" type="number" class="form-control" />
+            <span asp-validation-for="MaxTime" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">SAVE</button>
+        <a asp-action="Index" class="btn btn-secondary">BACK</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

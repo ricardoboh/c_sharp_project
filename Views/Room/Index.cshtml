@@ -1,0 +1,52 @@
+﻿@model IEnumerable<project_web.Models.Room>
+
+@if (TempData["Error"] != null)
+{
+    <b>Error were found:</b>
+    <p class="alert alert-warning">@TempData["Error"]</p>
+}
+
+@if (TempData["Success"] != null)
+{
+    <p class="alert alert-success">@TempData["Success"]</p>
+}
+
+<div asp-validation-summary="All" class="text-danger fw-bold"></div>
+
+<div class="container">
+    <h2>Seznam místností</h2>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Název</th>
+                <th>Kapacita (osob)</th>
+                <th>Vybavení</th>
+                <th>Max. délka rezervace</th>
+                <th>Akce</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var room in Model)
+            {
+                <tr>
+                    <td><strong>@room.Name</strong></td>
+                    <td>@room.Capacity</td>
+                    <td>@room.Equipment</td>
+                    <td>@room.MaxTime min</td>
+                    <td>
+                        <a asp-controller="Reservation" asp-action="Create" asp-route-roomId="@room.Id" class="btn">
+                            Rezervovat
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

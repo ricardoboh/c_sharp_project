@@ -1,0 +1,63 @@
+﻿@model IEnumerable<project_web.Models.Reservation>
+@{
+	ViewData["Title"] = "My reservations";
+}
+
+@if (TempData["Error"] != null)
+{
+	<div class="alert alert-danger mt-3">
+		<b>Errors were found:</b>
+		<p class="mb-0">@TempData["Error"]</p>
+	</div>
+}
+
+@if (TempData["Success"] != null)
+{
+	<div class="alert alert-success mt-3">
+		<p class="mb-0">@TempData["Success"]</p>
+	</div>
+}
+
+<div class="mt-4 mb-3">
+	<h2>Your reservations are shown here</h2>
+</div>
+
+<div asp-validation-summary="All" class="text-danger fw-bold"></div>
+
+<table class="table table-striped table-hover border">
+	<thead class="table-dark">
+		<tr>
+			<th>ID</th>
+			<th>Room</th>
+			<th>From</th>
+			<th>To</th>
+			<th>People Num</th>
+			<th>TO DO</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var res in Model.Where(x => x.State == ReservationState.Active))
+		{
+			<tr>
+				<td>@res.Id</td>
+				<td>@res.Room.Name</td>
+				<td>@res.TimeFrom.ToString()</td>
+				<td>@res.TimeTo.ToString()</td>
+				<td>@res.PeopleNum</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@res.Id" class="btn btn-warning">EDIT</a>
+					<form onclick="return confirm('Do you really wanna delete this reservation?');" asp-action="Delete" asp-route-id="@res.Id" method="post">
+						<button class="btn btn-danger" type="submit">DELETE</button>
+					</form>
+				</td>
+
+			</tr>
+		}
+		</tbody>
+</table>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

@@ -1,0 +1,68 @@
+﻿@model project_web.Models.Reservation
+@{
+	ViewData["Title"] = "Detail";
+}
+
+<div asp-validation-summary="All" class="text-danger fw-bold"></div>
+
+<div class="container mt-4">
+    <h2>Reservation detail</h2>
+    <hr />
+
+    <div class="card shadow-sm col-md-8">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Reservation num. @Model.Id</h4>
+        </div>
+
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Room:</dt>
+                <dd class="col-sm-8 fw-bold">@Model.Room.Name</dd>
+
+                <dt class="col-sm-4">Beggining in:</dt>
+                <dd class="col-sm-8">@Model.TimeFrom.ToString()
+
+                <dt class="col-sm-4">End in:</dt>
+                <dd class="col-sm-8">@Model.TimeTo.ToString()</dd>
+
+                <dt class="col-sm-4">People count:</dt>
+                <dd class="col-sm-8">@Model.PeopleNum</dd>
+
+                <dt class="col-sm-4">Reservation reason:</dt>
+                <dd class="col-sm-8">
+                    @if (string.IsNullOrEmpty(Model.Reason))
+                    {
+                        <span class="text-muted fst-italic">NA</span>
+                    }
+                    else
+                    {
+                        @Model.Reason
+                    }
+                </dd>
+
+                <dt class="col-sm-4">State:</dt>
+                <dd class="col-sm-8">
+                    <span class="badge bg-success">@Model.State</span>
+                </dd>
+            </dl>
+        </div>
+
+        <div class="card-footer bg-light d-flex justify-content-between">
+            <a asp-action="UserReservations" class="btn btn-secondary">Zpět na seznam</a>
+
+            <div>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">EDIT</a>
+
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you wanna delete this reservation?');">DELETE</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
